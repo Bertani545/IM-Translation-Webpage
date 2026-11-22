@@ -1,0 +1,609 @@
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body,
+#root {
+  width: 100%;
+  height: 100%;
+  margin: 0;
+
+  --bg: #16171d;
+  --social-bg: #23232b;
+  --p-color: #d1defc;
+}
+
+body {
+  font-family: system-ui, sans-serif;
+  color: #20242c;
+}
+
+.app {
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+}
+
+.toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+  padding: 16px 24px;
+  border-bottom: 1px solid #dddfe5;
+}
+
+.toolbar h1 {
+  margin: 0;
+  font-size: 22px;
+}
+
+.toolbar p {
+  margin: 5px 0 0;
+  color: var(--p-color);
+}
+
+.toolbar form {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.toolbar label {
+  color: var(--p-color);
+}
+
+.toolbar input,
+button {
+  padding: 9px 12px;
+  border: 1px solid #cdd1da;
+  border-radius: 6px;
+  font: inherit;
+}
+
+button {
+  cursor: pointer;
+  background: #242a35;
+  color: white;
+}
+
+button:disabled {
+  opacity: 0.6;
+  cursor: wait;
+}
+
+.nodrag {
+  /* Prevents text from being highlighted/selected */
+  user-select: none;
+  -webkit-user-select: none; /* Safari */
+  -moz-user-select: none;    /* Firefox */
+  -ms-user-select: none;     /* IE/Edge */
+
+  /* Resets the cursor to the default pointer (or 'auto') */
+  cursor: default; 
+}
+
+.nodrag p, 
+.nodrag span, 
+.nodrag h1, 
+.nodrag h2, 
+.nodrag h3,
+.nodrag div {
+  user-select: text;
+  -webkit-user-select: text;
+}
+
+
+.graph-container {
+  flex: 1;
+  min-height: 0;
+}
+
+.scene-node-dialogue {
+  width: 900px;
+  min-height: 28em;
+  overflow: hidden;
+  border: 1px solid #cdd1da;
+  border-radius: 9px;
+  background: white;
+  box-shadow: 0 2px 6px #00000012;
+}
+.scene-node-dialogue textarea {
+  font-size: 16px;
+}
+
+.scene-node-root, .scene-node-branch {
+  width: 200px;
+  min-height: 5em;
+  overflow: hidden;
+  border: 1px solid #cdd1da;
+  border-radius: 9px;
+  background: white;
+  box-shadow: 0 2px 6px #00000012;
+}
+
+.node-heading {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  padding: 9px 12px;
+  border-bottom: 1px solid #e5e7eb;
+  background: #f3f4f6;
+}
+
+.node-heading span {
+  font-family: monospace;
+  font-size: 11px;
+  color: #606775;
+}
+
+.node-content {
+  padding: 10px 12px;
+  overflow-wrap: anywhere;
+  font-size: 12px;
+}
+
+.scene-node-root {
+  border-color: #7188bc;
+}
+
+.scene-node-root .node-heading {
+  background: #e8efff;
+}
+
+.scene-node-branch {
+  border-color: #c5a15c;
+}
+
+.scene-node-branch .node-heading {
+  background: #fff4d9;
+}
+
+.scene-node-dialogue {
+  border-color: #7aa991;
+}
+
+.scene-node-dialogue .node-heading {
+  background: #e6f5ec;
+}
+
+.dialogue-preview {
+  margin-top: 8px;
+  padding-top: 8px;
+
+}
+.metadata-container{
+  font-size: 20px;
+}
+
+.original-text{
+  margin-top: 20px;
+  margin-bottom: 10px;
+  white-space: pre-wrap;
+  font-size: 20px;
+  text-align: left;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.translation-preview {
+  margin-top: 3px;
+  color: #555d69;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.error-message {
+  padding: 10px 24px;
+  color: #a32121;
+  background: #fff0f0;
+}
+
+/*For the translation div*/
+/* Puts the EN and ES translation blocks side-by-side */
+.translations-container {
+  display: flex;
+  gap: 16px;
+  flex-wrap: wrap; /* Allows them to stack nicely on smaller screens */
+  margin-top: 8px;
+  margin-bottom: 8px;
+  justify-content: center;
+}
+
+/* Styles individual translation columns */
+.translation-preview {
+  display: flex;
+  flex-direction: column; /* Stacks label on top, textarea in middle, counter at bottom */
+  align-items: center;
+}
+
+.lang-label {
+  font-weight: bold;
+  font-size: 15px;
+  margin-bottom: 4px;
+}
+
+.translation-preview textarea {
+  resize: vertical;
+  min-height: 60px;
+  font-size: 20px;
+}
+
+.counter {
+  font-size: 18px;
+  color: #666;
+  margin-top: 4px;
+}
+
+
+/**/
+
+.page-select {
+  background-color: rgba(0, 0, 0, 1.0);
+  color: white;
+  position: fixed;
+  bottom: 20px;
+  left: 50%;
+  transform: translateX(-50%); /* Centers the fixed element horizontally */
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 1.5rem;
+  padding: 10px 24px;
+  border-radius: 9999px; /* Creates the oval/pill shape */
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+}
+
+.move-upward {
+  padding: 50px;
+}
+
+.page-select button {
+  background-color: white;
+  border: none;
+  cursor: pointer;
+  width: 20px;
+  height: 20px;
+  padding: 0;
+  transition: transform 0.2s ease;
+}
+
+.page-select button:hover {
+  transform: scale(1.2);
+}
+
+/* Left-pointing triangle */
+.btn-left {
+  clip-path: polygon(100% 0%, 0% 50%, 100% 100%);
+}
+
+/* Right-pointing triangle */
+.btn-right {
+  clip-path: polygon(0% 0%, 100% 50%, 0% 100%);
+}
+
+.repeat-divider {
+  background-color: #f3f4f6;
+  border-top: "1px solid #e5e7eb";
+  color: black;
+  font-size: 20px;
+  font-weight: bolder;
+  margin-bottom: 20px;
+}
+
+.repeat-container { 
+  background: var(--bg);
+  color: #cdd1da;
+}
+
+.repeat-container .translation-preview {
+  color: #cdd1da;
+  margin-bottom: 10px;
+}
+
+/*------------------- Home button .------------------- */
+.home-button {
+  background-color: rgba(0, 0, 0, 1.0);
+  color: white;
+  position: fixed;
+  bottom: 20px;
+  left: 50px;
+  transform: translateX(-50%); /* Centers the fixed element horizontally */
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 1.5rem;
+  padding: 10px 24px;
+  border-radius: 9999px; /* Creates the oval/pill shape */
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+  text-decoration: none;
+}
+
+.home-button:hover {
+    background-color: #555;
+}
+
+/*-------------Copy bar-------*/
+.copy-bar {
+    position: fixed;
+    right: 0;
+    top: 50%;
+    transform: translateY(-50%);
+
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+
+    padding: 8px;
+    background: #252525;
+    border-radius: 10px 0 0 10px;
+
+    z-index: 1000;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.25);
+}
+.copy-bar button {
+    width: 42px;
+    height: 42px;
+    font-size: 22px;
+    cursor: pointer;
+}
+
+
+/* ------------------ Help button -----------------*/
+/* For the save here*/
+.repeating-save {
+  position: fixed;
+  top: 15px;
+  right: 30px;
+
+}
+
+
+.help-container {
+    position: sticky;
+    top: 20px;
+    left: 20px;
+    width: fit-content;
+    z-index: 1000;
+    display: flex;
+    justify-content: flex-end;
+    height: 0; /*So it doesn't take vertical space*/
+}
+
+.help-button {
+    width: 42px;
+    height: 42px;
+    border-radius: 50%;
+    border: 1px solid #777;
+    background: #333;
+    color: white;
+    font-size: 22px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: background 0.2s, transform 0.2s;
+    position: relative;  
+}
+
+.help-button:hover {
+    background: #555;
+    transform: scale(1.08);
+}
+
+.help-popup {
+    position: absolute;
+    top: 55px;
+    left: 0;
+
+    width: 260px;
+    padding: 16px;
+    height: 300px;
+    overflow-y: scroll;
+
+    background: #252525;
+    color: white;
+    border: 1px solid #555;
+    border-radius: 10px;
+
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+    font-size: 14px;
+
+    text-align: left;
+}
+
+.help-popup h3 {
+    margin: 0 0 12px;
+    font-size: 18px;
+}
+
+.help-popup p {
+    margin: 8px 0;
+    line-height: 1.5;
+}
+
+
+
+/**--------------------- Saves Notifications -------*/
+
+.save-notification {
+    position: fixed;
+    bottom: 25px;
+    left: 50%;
+    transform: translateX(-50%);
+
+    display: flex;
+    align-items: center;
+    gap: 20px;
+
+    padding: 12px 20px;
+    border-radius: 8px;
+
+    color: white;
+    font-size: 14px;
+
+    z-index: 2000;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.25);
+
+    animation: notification-appear 0.2s ease-out;
+}
+
+.save-notification.success {
+    background: #237a45;
+}
+
+.save-notification.error {
+    background: #a83232;
+}
+
+.save-notification button {
+    background: transparent;
+    border: none;
+    color: white;
+    font-size: 20px;
+    cursor: pointer;
+}
+
+@keyframes notification-appear {
+    from {
+        opacity: 0;
+        transform: translate(-50%, 10px);
+    }
+    to {
+        opacity: 1;
+        transform: translate(-50%, 0);
+    }
+}
+
+/*------------ Home ----------*/
+.home {
+  display: flex;
+  flex-direction: column;
+  height: 100vh;
+}
+
+.tool-options {
+  display: grid;
+  grid-template-columns: 1fr 1fr; /* Splits screen vertically into two equal columns */
+  flex: 1;
+  width: 100%;
+  min-height: 0;
+  box-sizing: border-box;
+
+  /* Style individual cards/links */
+  > a, 
+  > div {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    padding: 40px;
+    text-decoration: none;
+    background: var(--bg);
+    border: 1px solid white;
+    transition: background 0.2s ease, transform 0.2s ease;
+    box-sizing: border-box;
+    cursor: pointer;
+    border: none;
+    text-align: center;
+    height: 100%;
+
+    &:hover {
+      background: var(--social-bg);
+    }
+  }
+
+  /* Responsive layout: stack vertically on mobile screens */
+  @media (max-width: 768px) {
+    grid-template-columns: 1fr;
+    grid-template-rows: auto auto;
+
+    > a, 
+    > div, 
+    > button {
+      border-right: none;
+      border-bottom: 1px solid white;
+      padding: 30px 20px;
+    }
+  }
+}
+
+.tool-options h2 {
+  font-size: 2.5em;
+}
+
+.tool-options p {
+  color: var(--p-color);
+  font-size: 1.5em;
+}
+
+
+/* ---------------- Login page ---------------- */
+
+.login-page {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  flex: 1;
+  padding: 40px 20px;
+  box-sizing: border-box;
+}
+.login-page h1 {
+    margin-bottom: 28px;
+}
+
+.login-page form {
+  display: flex;
+  flex-direction: column;
+  gap: 25px;
+  width: 100%;
+  max-width: 400px;
+  text-align: left;
+  box-sizing: border-box;
+}
+.login-page form label {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  font-weight: 500;
+  font-size: 20px;
+  color: white;
+}
+.login-page form input {
+  font-size: 16px;
+  padding: 12px 16px;
+  border-radius: 8px; /* Rounded inputs */
+  border: 1px solid var(--p-color);
+  color: white;
+  outline: none;
+  box-sizing: border-box;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+
+  &:focus {
+    border-color: #242a35;
+    box-shadow: 0 0 0 3px;
+  }
+}
+
+
+.login-page .error {
+  color: #ef4444; /* Clean error red */
+  font-size: 18px;
+  border: 1px solid #a32121;
+  border-radius: 8px;
+  padding: 5px;
+  margin: 0;
+}
+
+/*-----------------------*/
+.copy-button {
+  text-align: center;
+  padding: 0;
+}
+
+.copy-button:active {
+  background-color: var(--social-bg);
+}
