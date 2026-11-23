@@ -132,6 +132,7 @@ export default function SceneEditor() {
                                   es: data.es,
                                   use_default: data.useDefault,
                                   id: data.db_id,
+                                  type: data.type
                                 })
                               })
                           ])

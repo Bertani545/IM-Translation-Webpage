@@ -79,10 +79,11 @@ export default function RepeatingEditor() {
         try{
             // Build payload
             const payload : EditRepeatingModel[] = Object.entries(dialogueEdits).flatMap(
-                                ([_, dialogues]) => ({
-                                    en: dialogues.en,
-                                    es: dialogues.es,
-                                    id: dialogues.db_id
+                                ([_, dialogue]) => ({
+                                    en: dialogue.en,
+                                    es: dialogue.es,
+                                    id: dialogue.db_id,
+                                    type: dialogue.type
                                 })
                             )
             await saveRepeatingDialogues(payload);

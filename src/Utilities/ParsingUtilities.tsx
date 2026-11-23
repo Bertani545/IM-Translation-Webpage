@@ -1,3 +1,5 @@
+import CallsInfo from "./functionCallsInfo";
+
 export function parseMetadata(metadata: string | null): React.JSX.Element{
 
     const charaMap = new Map<string, string>();
@@ -48,6 +50,11 @@ export function CheckLines(text: string, lineSize: number): number {
       return i
   }
   return -1;
+}
+
+export function LineCompliesSize(text: string, type: string) {
+  const lineSize = CallsInfo[type]?.lineSize;
+  return CheckLines(text, lineSize) == -1; 
 }
 
 export function ComplyLineSize(text: string, lineSize: number): string  {

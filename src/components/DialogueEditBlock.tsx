@@ -27,6 +27,7 @@ export default function DialogueEditBlock( {
         en: dialogue.en || '',
         es: dialogue.es || '',
         useDefault: dialogue.use_default ?? false,
+        type: dialogue.type,
         db_id:  'register_id' in dialogue 
                 ? dialogue.register_id
                 : dialogue.repeated_id

@@ -76,7 +76,7 @@ function layoutScene({tree, values, changeFunc}: {
 
   const edges: Edge[] = tree.edges.map((edge, index) => ({
     ...edge,
-    id: edge.id ?? `${edge.source}-${edge.target}-${index}`,
+    id: `${edge.source}-${edge.target}-${index}`,
     source: edge.source,
     target: edge.target,
     type: 'smoothstep',

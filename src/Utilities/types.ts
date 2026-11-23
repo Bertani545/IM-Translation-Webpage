@@ -2,6 +2,7 @@
 export interface SerializedDialogueState {
   register: string
   register_id: number
+  type: string;
   text_address: string | null
   original: string | null
   metadata: string | null
@@ -20,8 +21,6 @@ export interface SerializedTreeNode {
 export interface TreeEdge {
   source: string
   target: string
-  id?: string
-  [key: string]: unknown
 }
 
 export interface SerializedTree {
@@ -70,6 +69,7 @@ export interface EditedDialogue {
     en: string;
     es: string;
     useDefault: boolean;
+    type: string;
     db_id: number;
 }
 
@@ -85,6 +85,7 @@ export interface EditDialogueModel {
   es: string
   use_default: boolean
   id: number
+  type: string;
 }
 
 
@@ -92,4 +93,5 @@ export interface EditRepeatingModel {
   en: string
   es: string
   id: number
+  type: string;
 }
