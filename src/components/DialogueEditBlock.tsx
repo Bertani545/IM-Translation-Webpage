@@ -78,7 +78,7 @@ export default function DialogueEditBlock( {
               <div className="translation-preview en-ver">
                 <span className="lang-label">ENGLISH</span>
                 <textarea
-                  cols={30}
+                  cols={50}
                   value={values.en}
                   onChange={(e) => handleTextChange('en', e.target.value)}
                   rows={6}
@@ -90,7 +90,7 @@ export default function DialogueEditBlock( {
               <div className="translation-preview es-ver">
                 <span className="lang-label">ESPAÑOL</span>
                 <textarea
-                  cols={30}
+                  cols={50}
                   value={values.es}
                   onChange={(e) => handleTextChange('es', e.target.value)}
                   rows={6}

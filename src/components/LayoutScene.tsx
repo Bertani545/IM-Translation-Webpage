@@ -7,8 +7,8 @@ import {
 import CallsInfo from '../Utilities/functionCallsInfo'
 
 
-const NODE_WIDTH = 900; // 36em, assuming 16px base font
-const SMALL_WIDTH = 1000; // 10em
+const NODE_WIDTH = 1400; // 36em, assuming 16px base font
+const SMALL_WIDTH = 1600; // 10em
 const SMALL_HEIGHT = 80; // 5em
 
 function getNodeDimensions(node: SerializedTreeNode) {

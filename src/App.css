@@ -102,7 +102,7 @@ button:disabled {
 }
 
 .scene-node-dialogue {
-  width: 900px;
+  width: 1350px;
   min-height: 28em;
   overflow: hidden;
   border: 1px solid #cdd1da;
