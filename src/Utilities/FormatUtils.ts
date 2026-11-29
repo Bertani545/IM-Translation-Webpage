@@ -14,21 +14,21 @@ export function getGameStringSize(s : string) : number {
 
 const outputLetters = new Map<string, Uint8Array>();
 // These ones are flags, so a roundabout was necessary
-outputLetters.set('B', new Uint8Array([0x4B, 0x04, 0x08]));
-outputLetters.set('C', new Uint8Array([0x4B, 0x04, 0x09]));
-outputLetters.set('D', new Uint8Array([0x4B, 0x04, 0x0a]));
-outputLetters.set('F', new Uint8Array([0x4B, 0x04, 0x0c]));
-outputLetters.set('G', new Uint8Array([0x4B, 0x04, 0x0d]));
-outputLetters.set('I', new Uint8Array([0x4B, 0x04, 0x0f]));
-outputLetters.set('J', new Uint8Array([0x4B, 0x04, 0x10]));
-outputLetters.set('K', new Uint8Array([0x4B, 0x04, 0x11]));
-outputLetters.set('O', new Uint8Array([0x4B, 0x04, 0x15]));
-outputLetters.set('P', new Uint8Array([0x4B, 0x04, 0x16]));
-outputLetters.set('Q', new Uint8Array([0x4B, 0x04, 0x17]));
-outputLetters.set('R', new Uint8Array([0x4B, 0x04, 0x18]));
-outputLetters.set('S', new Uint8Array([0x4B, 0x04, 0x19]));
-outputLetters.set('T', new Uint8Array([0x4B, 0x04, 0x1a]));
-outputLetters.set('W', new Uint8Array([0x4B, 0x04, 0x1d]));
+outputLetters.set('B', new Uint8Array([0x9f, 0xb7]));
+outputLetters.set('C', new Uint8Array([0x9f, 0xb8]));
+outputLetters.set('D', new Uint8Array([0x9f, 0xb9]));
+outputLetters.set('F', new Uint8Array([0x9f, 0xba]));
+outputLetters.set('G', new Uint8Array([0x9f, 0xbb]));
+outputLetters.set('I', new Uint8Array([0x9f, 0xbc]));
+outputLetters.set('J', new Uint8Array([0x9f, 0xbd]));
+outputLetters.set('K', new Uint8Array([0x9f, 0xbe]));
+outputLetters.set('O', new Uint8Array([0x9f, 0xbf]));
+outputLetters.set('P', new Uint8Array([0x9f, 0xc0]));
+outputLetters.set('Q', new Uint8Array([0x9f, 0xc1]));
+outputLetters.set('R', new Uint8Array([0x9f, 0xc2]));
+outputLetters.set('S', new Uint8Array([0x9f, 0xc3]));
+outputLetters.set('T', new Uint8Array([0x9f, 0xc4]));
+outputLetters.set('W', new Uint8Array([0x9f, 0xc5]));
 
 // Spanish letters added by modifying some kanjis
 outputLetters.set('ñ', new Uint8Array([0x9f, 0xa6]))
@@ -47,6 +47,9 @@ outputLetters.set('Ú', new Uint8Array([0x9f, 0xb2]))
 outputLetters.set('Ü', new Uint8Array([0x9f, 0xb3]))
 outputLetters.set('¿', new Uint8Array([0x9f, 0xb4]))
 outputLetters.set('¡', new Uint8Array([0x9f, 0xb5]))
+
+// The fucking lowercase l
+outputLetters.set('l', new Uint8Array([0x9f, 0xb6]))
 
 
 export function formatTranslatedText(text : string) : Uint8Array {
