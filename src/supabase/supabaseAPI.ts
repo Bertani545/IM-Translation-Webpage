@@ -14,6 +14,7 @@ export async function getRepeatingInfoSupabase(): Promise<RepeatedInfo> {
   const { data: incomplete, error: incompleteError } = await supabase
         .from("repeating_details")
         .select("id")
+        .order("id")
         .or("en.is.null,es.is.null")
         .limit(1);
 
