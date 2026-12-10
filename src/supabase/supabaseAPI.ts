@@ -10,6 +10,11 @@ import { supabaseToRepeating, supabaseToScene, supabaseToTree } from './parseSup
 import { LineCompliesSize } from '../Utilities/ParsingUtilities';
 const PAGE_SIZE = parseInt(import.meta.env.VITE_PAGE_SIZE);
 
+export interface RepeatingPageResult {
+    items: Record<string, RepeatedData>;
+    totalCount: number;
+}
+
 export async function getRepeatingInfoSupabase(): Promise<RepeatedInfo> {
   const { data: incomplete, error: incompleteError } = await supabase
         .from("repeating_details")
@@ -20,7 +25,7 @@ export async function getRepeatingInfoSupabase(): Promise<RepeatedInfo> {
 
     if (incompleteError) throw incompleteError;
 
-    const entryId = incomplete?.[0]?.id ?? 0; // Default page if everything is translatedd
+    const entryId = incomplete?.[0]?.id ?? 0; // Default page if everything is translated
 
     const { count, error: countError } = await supabase
         .from("repeating_details")
@@ -39,23 +44,38 @@ export async function getRepeatingInfoSupabase(): Promise<RepeatedInfo> {
 
 
 
-export async function getRepeatingPageSupabase(page: number): Promise<Record<string , RepeatedData>> {
-    const startId = page * PAGE_SIZE;
-    const endId = (page + 1) * PAGE_SIZE - 1;
+export async function getRepeatingPageSupabase(
+    page: number,
+    search = ""
+): Promise<RepeatingPageResult> {
+    const startIndex = page * PAGE_SIZE;
+    const endIndex = (page + 1) * PAGE_SIZE - 1;
+    const trimmedSearch = search.trim();
 
-    const { data, error } = await supabase
+    let query = supabase
         .from("repeating_details")
-        .select("*")
-        .order("id")
-        .range(startId, endId);
+        .select("*", { count: "exact" })
+        .order("id");
+
+    if (trimmedSearch.length > 0) {
+        query = query.ilike("original", `%${trimmedSearch}%`);
+    }
+
+    const { data, error, count } = await query.range(startIndex, endIndex);
 
     if (error) throw error;
 
     if (!data || data.length === 0) {
-        throw new Error("No valid elements were found");
+        return {
+            items: {},
+            totalCount: count ?? 0,
+        };
     }
 
-    return supabaseToRepeating(data as RepeatingRow[]);
+    return {
+        items: supabaseToRepeating(data as RepeatingRow[]),
+        totalCount: count ?? data.length,
+    };
 }
 
 

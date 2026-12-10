@@ -7,13 +7,13 @@ import {
   getSceneDialoguesSupabase, 
   getSceneTreeSupabase, 
   saveDialogueEditsSupabase,
-  saveRepeatingEditsSupabase
+  saveRepeatingEditsSupabase,
+  type RepeatingPageResult
 } from './supabase/supabaseAPI';
 
 import type { 
   EditDialogueModel,
   EditRepeatingModel,
-  RepeatedData, 
   RepeatedInfo, 
   SerializedTree 
 } from './Utilities/types';
@@ -25,12 +25,15 @@ export async function getRepeatingInfo(): Promise<RepeatedInfo> {
 }
 
 
-export async function getRepeatingPage(page: number): Promise<Record<string , RepeatedData>> {
-  if (!Number.isInteger(page) || page < 0) {
-      throw new Error("No valid elements were found");
-  }
+export async function getRepeatingPage(
+    page: number,
+    search = ""
+): Promise<RepeatingPageResult> {
+    if (!Number.isInteger(page) || page < 0) {
+        throw new Error("No valid elements were found");
+    }
 
-  return await getRepeatingPageSupabase(page);
+    return await getRepeatingPageSupabase(page, search);
 }
 
 
